@@ -15,3 +15,11 @@ Al conectar se muestran las tareas de la tabla remota. Los ejemplos y cambios lo
 ## Publicación
 
 Son archivos estáticos. Se pueden publicar desde la raíz del repositorio con un servicio de alojamiento estático. No se necesita proceso de compilación.
+
+## Asistente en español
+
+El panel **Asistente IA** acepta mensajes escritos y dictado del navegador. Puede leer respuestas en español y conservar el contexto mientras la página esté abierta. Puede proponer tareas y movimientos, que se aplican al pulsar el botón de confirmación de cada propuesta.
+
+Para usar las respuestas de IA, publica el proyecto en Vercel con la función `api/chat.js` y configura la variable de entorno `OPENAI_API_KEY` en el servidor. Opcionalmente define `OPENAI_MODEL` para elegir otro modelo compatible con Responses y salidas estructuradas. El valor predeterminado es `gpt-4.1-mini`. Las llamadas al modelo pueden generar costes de API.
+
+El dictado depende del soporte y permiso de micrófono del navegador. La lectura depende de las voces instaladas. Al enviar un mensaje se comparte con el servicio el historial reciente y un resumen de hasta 100 tareas del tablero. Abrir el HTML directamente permite usar el tablero, pero el asistente requiere el servidor de la función.

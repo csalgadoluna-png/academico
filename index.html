@@ -9,4 +9,12 @@
 <section id="board" class="board" aria-label="Tablero Kanban"></section><p id="notice" role="status" aria-live="polite"></p></main>
 <dialog id="editor"><form id="taskForm"><h2 id="editorTitle">Nueva tarea</h2><label>Título<input id="title" required maxlength="100"></label><label>Descripción<textarea id="description" rows="3" maxlength="1000"></textarea></label><label>Participante<select id="assignee"></select></label><div class="row"><label>Estado<select id="status"></select></label><label>Prioridad<select id="priority"><option>Media</option><option>Alta</option><option>Baja</option></select></label></div><label>Fecha de entrega<input id="due" type="date"></label><div class="actions"><button type="button" id="delete" class="danger">Eliminar</button><button type="button" id="cancel">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form></dialog>
 <dialog id="connection"><form id="connectionForm"><h2>Conexión con Supabase</h2><p>El tablero funciona localmente sin conexión. Para sincronizar, configura la tabla indicada en el README y proporciona la clave pública del proyecto.</p><label>URL del proyecto<input id="url" type="url" required></label><label>Clave pública<input id="key" type="password" autocomplete="off"></label><p class="hint">Al conectar se cargarán las tareas remotas. Los datos locales se conservan hasta completar la conexión.</p><div class="actions"><button type="button" id="disconnect">Usar local</button><button type="button" id="closeConnection">Cerrar</button><button class="primary" type="submit">Conectar</button></div><p id="connectionMessage" role="status"></p></form></dialog>
-<script src="app.js"></script></body></html>
+<button id="assistantToggle" class="assistantToggle" aria-expanded="false" aria-controls="assistantPanel">✦ Asistente IA</button>
+<aside id="assistantPanel" class="assistantPanel" hidden aria-label="Asistente del tablero">
+  <div class="assistantHeader"><div><strong>Asistente académico</strong><small>Kanban · Español</small></div><button id="assistantClose" aria-label="Cerrar asistente">✕</button></div>
+  <div id="chatLog" class="chatLog" role="log" aria-live="polite"></div>
+  <div class="voiceOptions"><button id="voiceStart" type="button">🎙 Activar voz</button><label><input id="speakReplies" type="checkbox" checked> Leer respuestas</label></div>
+  <form id="chatForm" class="chatForm"><input id="chatInput" aria-label="Mensaje al asistente" placeholder="Escribe una instrucción…" maxlength="2000" required><button class="primary" type="submit">Enviar</button></form>
+  <p id="voiceStatus" class="voiceStatus" role="status"></p>
+</aside>
+<link rel="stylesheet" href="assistant.css"><script src="app.js"></script><script src="assistant.js"></script></body></html>
